@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Heart, Sparkle, Squiggle } from "./doodles";
 
@@ -173,5 +174,46 @@ export function DrawnSquiggle() {
     <span ref={wrap} className="squiggle-wrap">
       <Squiggle className="title-squiggle" />
     </span>
+  );
+}
+
+/**
+ * Her photo as an instant photo. Tapping flips it over to a handwritten-style
+ * note on the back; tapping again flips it back.
+ */
+export function FlipPhoto({
+  src,
+  alt,
+  message,
+  signature,
+}: {
+  src: string;
+  alt: string;
+  message: string;
+  signature: string;
+}) {
+  const [flipped, setFlipped] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className={flipped ? "flip is-flipped" : "flip"}
+      onClick={() => setFlipped((f) => !f)}
+      aria-pressed={flipped}
+    >
+      <span className="flip-inner">
+        <span className="flip-face flip-front" aria-hidden={flipped}>
+          <span className="flip-photo">
+            <Image src={src} alt={alt} fill sizes="240px" className="flip-img" />
+          </span>
+          <span className="flip-caption">Tap to flip</span>
+        </span>
+        <span className="flip-face flip-back" aria-hidden={!flipped}>
+          <Heart className="flip-heart" />
+          <span className="flip-note">{message}</span>
+          <span className="flip-sign">{signature}</span>
+        </span>
+      </span>
+    </button>
   );
 }

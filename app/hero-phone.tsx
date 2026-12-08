@@ -2,13 +2,32 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { clips } from "./data";
 import { Sparkle } from "./doodles";
 
-const PHOTO = "/Marveyyy.jpeg";
 const captions = ["Marvellous!", "Say cheese", "That's a wrap", "Main character", "Content queen"];
 const tilts = [-8, 6, -4, 9, -10];
 
-type Shot = { id: number; caption: string; tilt: number };
+type Shot = { id: number; caption: string; tilt: number; src: string };
+
+/**
+ * Grabs the frame the hero video is showing right now as a small JPEG, so each
+ * instant photo matches the moment the shutter was pressed.
+ */
+function grabFrame(video: HTMLVideoElement | null): { src: string } | null {
+  if (!video || video.readyState < 2 || !video.videoWidth) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 240;
+  canvas.height = Math.round((240 * video.videoHeight) / video.videoWidth);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  try {
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return { src: canvas.toDataURL("image/jpeg", 0.8) };
+  } catch {
+    return null;
+  }
+}
 
 let audio: AudioContext | null = null;
 
@@ -62,6 +81,7 @@ export function HeroPhone({ alt }: { alt: string }) {
   const [flashKey, setFlashKey] = useState(0);
   const [shots, setShots] = useState<Shot[]>([]);
   const count = useRef(0);
+  const clip = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!revealed) return;
@@ -76,10 +96,21 @@ export function HeroPhone({ alt }: { alt: string }) {
     setFlashKey(n);
     if (!revealed) {
       setRevealed(true);
+      const video = clip.current;
+      if (video) {
+        video.muted = true;
+        video.play().catch(() => {
+          // If the browser refuses to play, the still poster stays on screen.
+        });
+      }
       return;
     }
     const i = (n - 2) % captions.length;
-    setShots((prev) => [...prev.slice(-2), { id: n, caption: captions[i], tilt: tilts[i] }]);
+    const frame = grabFrame(clip.current) ?? { src: clips.reveal.poster };
+    setShots((prev) => [
+      ...prev.slice(-2),
+      { id: n, caption: captions[i], tilt: tilts[i], ...frame },
+    ]);
   }
 
   function removeShot(id: number) {
@@ -90,14 +121,18 @@ export function HeroPhone({ alt }: { alt: string }) {
     <div className={revealed ? "phone is-revealed" : "phone"}>
       <div className="phone-notch" />
       <div className="phone-screen">
-        <Image
-          src={PHOTO}
-          alt={alt}
-          fill
-          sizes="(max-width: 860px) 70vw, 340px"
-          loading="eager"
-          fetchPriority="high"
+        {/* Silent clip: muted with no sound control, as requested */}
+        <video
+          ref={clip}
           className="phone-photo"
+          src={clips.reveal.video}
+          poster={clips.reveal.poster}
+          aria-label={alt}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
         />
 
         <button
@@ -111,7 +146,7 @@ export function HeroPhone({ alt }: { alt: string }) {
           <span className="curtain curtain-right" />
           <span className="reveal-badge">
             <Sparkle className="reveal-sparkle" />
-            Click here to reveal my picture
+            Click here to reveal me
           </span>
         </button>
 
@@ -126,7 +161,7 @@ export function HeroPhone({ alt }: { alt: string }) {
           type="button"
           className="shutter"
           onClick={snap}
-          aria-label={revealed ? "Take a picture" : "Reveal my picture"}
+          aria-label={revealed ? "Take a picture" : "Reveal me"}
         />
       </div>
 
@@ -139,14 +174,14 @@ export function HeroPhone({ alt }: { alt: string }) {
           aria-hidden="true"
         >
           <span className="snapshot-photo">
-            <Image src={PHOTO} alt="" fill sizes="120px" className="phone-photo" />
+            <Image src={shot.src} alt="" fill sizes="120px" unoptimized className="snapshot-img" />
           </span>
           <figcaption>{shot.caption}</figcaption>
         </figure>
       ))}
 
       <p className="sr-only" aria-live="polite">
-        {revealed ? "Picture revealed. Press the shutter to take more pictures." : ""}
+        {revealed ? "Video revealed. Press the shutter to take pictures." : ""}
       </p>
     </div>
   );

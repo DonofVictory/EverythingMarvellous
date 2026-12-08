@@ -101,37 +101,18 @@ export const rateGroups: RateGroup[] = [
   },
 ];
 
-/**
- * "Which package is right for me?" quiz.
- * The second question's answers line up with the packages in rateGroups:
- * answer 1 → first package, answer 2 → second, answer 3 → third.
- */
-export const quiz = {
-  first: {
-    question: "What are we shooting?",
-    options: [
-      { label: "A wedding", group: "wedding" },
-      { label: "Content for my brand", group: "brand" },
-    ],
-  },
-  second: {
-    wedding: {
-      question: "What would you love to keep from the day?",
-      options: [
-        "Short videos for social media",
-        "A highlight film plus short videos",
-        "The highlight film and lots of short videos",
-      ],
-    },
-    brand: {
-      question: "How much content do you need?",
-      options: [
-        "A starter batch to test the waters",
-        "About a month of posts",
-        "Enough for two months",
-      ],
-    },
-  } as Record<string, { question: string; options: string[] }>,
+
+/** The three reels of the "Reel idea machine". Each spin picks one from each. */
+export const reelIdeas = {
+  shots: ["Slow-mo", "Outfit transition", "Behind the scenes", "360° spin", "POV", "Before & after"],
+  moments: ["Grand entrance", "Getting ready", "First dance", "Product reveal", "Confetti toss", "Cake cutting"],
+  vibes: ["Golden hour", "Afrobeats", "Soft life", "One take", "Plot twist", "With the squad"],
+};
+
+/** The note on the back of her photo in the footer. */
+export const footerNote = {
+  message: "Thanks for stopping by! Can't wait to film your story.",
+  signature: "Marvellous",
 };
 
 export const notes = [
@@ -140,14 +121,36 @@ export const notes = [
   "Travel outside Lagos is not included and will be quoted separately.",
 ];
 
-/**
- * Events she has covered. Add entries here and they appear on the page.
- * Put event photos in /public/events and set `image` to e.g. "/events/tolu-and-dami.jpg".
- */
+
 export type CoveredEvent = {
   title: string;
-  kind: string;
-  image?: string;
+  length: string;
+  video: string;
+  poster: string;
 };
 
-export const coveredEvents: CoveredEvent[] = [];
+export const coveredEvents: CoveredEvent[] = [
+  {
+    title: "Wedding day",
+    length: "1:25",
+    video: "/wedding%20cover.mp4",
+    poster: "/posters/wedding.jpg",
+  },
+  {
+    title: "Event coverage",
+    length: "1:24",
+    video: "/softlife-event-cover.mp4",
+    poster: "/posters/event-coverage.jpg",
+  },
+  {
+    title: "Guest reactions",
+    length: "0:30",
+    video: "/softlife-event.mp4",
+    poster: "/posters/guest-reactions.jpg",
+  },
+];
+
+export const clips = {
+  reveal: { video: "/Em-Mp4-Reveal.mp4", poster: "/posters/reveal.jpg" },
+  workshot: { video: "/EM-Mp4-workshot.mp4", poster: "/posters/workshot.jpg" },
+};

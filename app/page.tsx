@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   brand,
+  clips,
   coveredEvents,
+  footerNote,
   notes,
   rateGroups,
   whatsappLink,
@@ -23,8 +24,9 @@ import {
   VlogCam,
 } from "./doodles";
 import { BouncyTitle, HeroPhone } from "./hero-phone";
-import { CraftCard, DrawnSquiggle, HeartBurst, PriceSticker } from "./playful";
-import { PackageQuiz } from "./quiz";
+import { CraftCard, DrawnSquiggle, FlipPhoto, HeartBurst, PriceSticker } from "./playful";
+import { ReelMachine } from "./reel-machine";
+import { EventReel, WorkClip } from "./media";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 const booking = { ...external, "data-burst": "" } as const;
@@ -107,7 +109,7 @@ export default function Home() {
 
           <div className="hero-stage">
             <HeroPhone
-              alt={`${brand.owner}, the creator behind ${brand.name}, in a plum dress`}
+              alt={`${brand.owner}, the creator behind ${brand.name}, walking towards the camera with her filming gimbal`}
             />
             <Bow className="sticker sticker-bow" />
             <Heart className="sticker sticker-heart" />
@@ -117,20 +119,28 @@ export default function Home() {
 
         <section id="about" className="about" aria-labelledby="about-title">
           <div className="about-intro">
-            <h2 id="about-title" className="section-title">
-              Hi, I&rsquo;m {brand.owner}
-            </h2>
-            <DrawnSquiggle />
-            <p>
-              I&rsquo;m the camera, the voice and the creative mind behind{" "}
-              {brand.name}. I film on a phone, talk to the lens, lend my voice
-              to scripts and turn everyday moments into content people stop
-              scrolling for.
-            </p>
-            <p>
-              Whether it&rsquo;s your wedding, your brand launch or your
-              birthday, I&rsquo;ll make it look and sound marvellous.
-            </p>
+            <div className="about-text">
+              <h2 id="about-title" className="section-title">
+                Hi, I&rsquo;m {brand.owner}
+              </h2>
+              <DrawnSquiggle />
+              <p>
+                I&rsquo;m the camera, the voice and the creative mind behind{" "}
+                {brand.name}. I film on a phone, talk to the lens, lend my voice
+                to scripts and turn everyday moments into content people stop
+                scrolling for.
+              </p>
+              <p>
+                Whether it&rsquo;s your wedding, your brand launch or your
+                birthday, I&rsquo;ll make it look and sound marvellous.
+              </p>
+            </div>
+            <WorkClip
+              video={clips.workshot.video}
+              poster={clips.workshot.poster}
+              label={`${brand.owner} filming the entrance of an event on her phone`}
+              caption="Me, at work"
+            />
           </div>
           <ul className="crafts">
             {crafts.map(({ Doodle, title, text, tint }, i) => (
@@ -158,8 +168,6 @@ export default function Home() {
             </p>
           </div>
 
-          <PackageQuiz />
-
           <div className="menus">
             {rateGroups.map((group) => (
               <RateMenu key={group.id} group={group} />
@@ -185,27 +193,22 @@ export default function Home() {
           </h2>
           <DrawnSquiggle />
           {coveredEvents.length > 0 ? (
-            <ul className="polaroids">
-              {coveredEvents.map((event) => (
-                <li key={event.title} className="polaroid">
-                  <div className="polaroid-frame">
-                    {event.image ? (
-                      <Image
-                        src={event.image}
-                        alt={event.title}
-                        fill
-                        sizes="(max-width: 700px) 80vw, 300px"
-                        className="polaroid-photo"
-                      />
-                    ) : (
-                      <VlogCam className="polaroid-doodle" />
-                    )}
-                  </div>
-                  <p className="polaroid-caption">{event.title}</p>
-                  <p className="polaroid-kind">{event.kind}</p>
-                </li>
-              ))}
-            </ul>
+            <>
+              <p className="events-lede">Tap a photo to watch the video.</p>
+              <ul className="polaroids">
+                {coveredEvents.map((event) => (
+                  <EventReel key={event.title} event={event} />
+                ))}
+              </ul>
+              <p className="events-empty-text">Want your event here next?</p>
+              <Link
+                href={whatsappLink(`Hi ${brand.owner}! I'd like to book you for my event.`)}
+                className="btn btn-plum"
+                {...booking}
+              >
+                Book your date
+              </Link>
+            </>
           ) : (
             <div className="events-empty">
               <ul className="polaroids" aria-hidden="true">
@@ -232,44 +235,63 @@ export default function Home() {
             </div>
           )}
         </section>
+
+        <section id="ideas" className="ideas" aria-labelledby="ideas-title">
+          <h2 id="ideas-title" className="section-title">
+            Need a reel idea?
+          </h2>
+          <DrawnSquiggle />
+          <p className="ideas-lede">Pull the lever and I&rsquo;ll pitch you one.</p>
+          <ReelMachine />
+        </section>
       </main>
 
       <footer className="footer" aria-labelledby="footer-title">
         <Bow className="footer-bow" />
-        <h2 id="footer-title" className="footer-title">
-          Let&rsquo;s make something marvellous
-        </h2>
-        <p className="footer-phone">
-          WhatsApp <a href={whatsappLink()}>{brand.phoneDisplay}</a>
-        </p>
-        <div className="footer-links">
-          <Link
-            href={whatsappLink(`Hi ${brand.owner}! I'd like to book a shoot.`)}
-            className="social social-whatsapp"
-            aria-label="Chat on WhatsApp"
-            title="Chat on WhatsApp"
-            {...booking}
-          >
-            <WhatsAppMark className="social-mark" />
-          </Link>
-          <Link
-            href={brand.instagram.url}
-            className="social social-instagram"
-            aria-label={`Instagram: ${brand.instagram.handle}`}
-            title={`Instagram ${brand.instagram.handle}`}
-            {...external}
-          >
-            <InstagramMark className="social-mark" />
-          </Link>
-          <Link
-            href={brand.tiktok.url}
-            className="social social-tiktok"
-            aria-label={`TikTok: ${brand.tiktok.handle}`}
-            title={`TikTok ${brand.tiktok.handle}`}
-            {...external}
-          >
-            <TikTokMark className="social-mark" />
-          </Link>
+        <div className="footer-main">
+          <FlipPhoto
+            src="/Marveyyy.jpeg"
+            alt={`${brand.owner} in a plum dress`}
+            message={footerNote.message}
+            signature={footerNote.signature}
+          />
+          <div className="footer-content">
+            <h2 id="footer-title" className="footer-title">
+              Let&rsquo;s make something marvellous
+            </h2>
+            <p className="footer-phone">
+              WhatsApp <a href={whatsappLink()}>{brand.phoneDisplay}</a>
+            </p>
+            <div className="footer-links">
+              <Link
+                href={whatsappLink(`Hi ${brand.owner}! I'd like to book a shoot.`)}
+                className="social social-whatsapp"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+                {...booking}
+              >
+                <WhatsAppMark className="social-mark" />
+              </Link>
+              <Link
+                href={brand.instagram.url}
+                className="social social-instagram"
+                aria-label={`Instagram: ${brand.instagram.handle}`}
+                title={`Instagram ${brand.instagram.handle}`}
+                {...external}
+              >
+                <InstagramMark className="social-mark" />
+              </Link>
+              <Link
+                href={brand.tiktok.url}
+                className="social social-tiktok"
+                aria-label={`TikTok: ${brand.tiktok.handle}`}
+                title={`TikTok ${brand.tiktok.handle}`}
+                {...external}
+              >
+                <TikTokMark className="social-mark" />
+              </Link>
+            </div>
+          </div>
         </div>
         <p className="footer-small">&copy; {brand.name}, {brand.city}</p>
       </footer>

@@ -440,9 +440,14 @@ main {
 .snapshot-photo {
   position: relative;
   display: block;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 2px solid var(--plum);
+}
+
+.snapshot-img {
+  object-fit: cover;
+  object-position: 50% 35%;
 }
 
 .snapshot figcaption {
@@ -628,24 +633,35 @@ main {
 /* ---------- About ---------- */
 
 .about {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 3rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
   padding: 3rem 0 5rem;
 }
 
-.about-intro p {
+/* Desktop: intro text with the "Me, at work" clip right beside it */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) auto;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 5rem;
+}
+
+.about-text p {
   max-width: 34rem;
   margin: 0 0 1rem;
   font-size: 1.15rem;
 }
 
+/* Craft cards: centred below the intro, four across on wide screens */
 .crafts {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
-  margin: 0;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -679,10 +695,23 @@ main {
   font-size: 1rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
+  .crafts {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 760px) {
   .about {
+    gap: 2.5rem;
+  }
+  .about-intro {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+  }
+  .about-intro .work-clip {
+    justify-self: center;
+    margin: 0;
   }
 }
 
@@ -1141,97 +1170,401 @@ main {
   opacity: 0.8;
 }
 
-/* ---------- Package quiz ---------- */
+/* Hero reveal video fills the phone screen */
+.phone-screen video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
-.quiz {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 2rem;
-  align-items: center;
-  margin: 0 0 3.5rem;
-  padding: 1.75rem 2rem;
+/* ---------- About: "Me, at work" clip ---------- */
+
+.work-clip {
+  width: min(14rem, 62vw);
+  margin: 0;
+  padding: 0.6rem 0.6rem 0.5rem;
   background: #fff;
-  border: 4px solid var(--plum);
-  border-radius: var(--wobble);
-  box-shadow: 7px 8px 0 var(--mint), 7px 8px 0 3px var(--plum);
+  border: var(--line);
+  box-shadow: 5px 6px 0 var(--bubble), 5px 6px 0 3px var(--plum);
+  transform: rotate(-3deg);
 }
 
-.quiz-sparkle {
-  width: 2.2rem;
+/* A strip of pink tape holding the clip to the page */
+.work-clip {
+  position: relative;
 }
 
-.quiz-intro h3 {
-  margin: 0.25rem 0 0.4rem;
+.work-clip::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -26px;
+  z-index: 2;
+  width: 96px;
+  height: 28px;
+  background: rgba(255, 156, 200, 0.85);
+  border: 2px solid var(--plum);
+  transform: rotate(-38deg);
+  pointer-events: none;
+}
+
+/* Scroll reveal: the clip drops onto the page, then the tape slaps on */
+.work-clip[data-armed] {
+  opacity: 0;
+  transform: translateY(-70px) rotate(7deg);
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.25s ease;
+}
+
+.work-clip[data-armed]::before {
+  opacity: 0;
+}
+
+.work-clip[data-armed][data-shown] {
+  opacity: 1;
+  transform: rotate(-3deg);
+}
+
+.work-clip[data-armed][data-shown]::before {
+  animation: tape-slap 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.55s forwards;
+}
+
+@keyframes tape-slap {
+  0% {
+    opacity: 0;
+    transform: translate(-14px, -18px) rotate(-52deg) scale(1.6);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-36deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-38deg) scale(1);
+  }
+}
+
+.work-clip-frame {
+  position: relative;
+  aspect-ratio: 464 / 848;
+  overflow: hidden;
+  border: 2px solid var(--plum);
+  background: var(--lilac);
+}
+
+.work-clip-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-clip figcaption {
+  margin-top: 0.4rem;
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.9rem;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* ---------- Events: tap-to-play reels ---------- */
+
+.events-lede {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.polaroid-reel {
+  width: min(15rem, 78vw);
+}
+
+.polaroid-reel .polaroid-frame {
+  aspect-ratio: 464 / 848;
+  background: var(--plum);
+}
+
+.reel-start {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.reel-play {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  width: 3.5rem;
+  filter: drop-shadow(3px 4px 0 var(--plum));
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reel-play svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reel-start:hover .reel-play {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.reel-length {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--plum);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.reel-start:focus-visible {
+  outline-offset: -6px;
+}
+
+.polaroid-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* ---------- Reel idea machine ---------- */
+
+.ideas {
+  padding: 1rem 0 6rem;
+  text-align: center;
+}
+
+.ideas .title-squiggle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ideas-lede {
+  margin: 0 0 1.75rem;
+  font-size: 1.15rem;
+}
+
+.machine {
+  position: relative;
+  left: -1.4rem;
+  width: min(34rem, calc(100% - 3.4rem));
+  margin: 0 auto;
+}
+
+.machine-top {
+  padding: 0.6rem 1rem 0.55rem;
+  background-color: var(--lilac);
+  background-image: var(--gloss);
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+}
+
+.bulbs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.bulb {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--plum);
+  border-radius: 50%;
+  background: var(--butter);
+}
+
+.is-spinning .bulb {
+  animation: bulb 0.35s steps(1) infinite;
+}
+
+.is-spinning .bulb:nth-child(even) {
+  animation-delay: 0.175s;
+}
+
+@keyframes bulb {
+  50% {
+    background: #fff;
+  }
+}
+
+.machine-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.machine-body {
+  position: relative;
+  padding: 1rem 1rem 0.75rem;
+  background-color: var(--bubble);
+  background-image: var(--gloss);
+  border: var(--line);
+  border-radius: 0 0 28px 28px;
+  box-shadow: var(--pop), var(--gloss-edge);
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.reel {
+  --item: 4.25rem;
+  height: var(--item);
+  overflow: hidden;
+  background: #fff;
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 8px 8px -6px rgba(74, 18, 56, 0.35),
+    inset 0 -8px 8px -6px rgba(74, 18, 56, 0.35);
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+}
+
+.reel-item {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: var(--item);
+  padding: 0 0.35rem;
+  font-weight: 600;
+  font-size: 1rem;
   line-height: 1.15;
 }
 
-.quiz-intro p {
+.reel-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Lever on the right-hand side of the machine */
+.lever {
+  position: absolute;
+  top: 50%;
+  right: -3.1rem;
+  width: 2.8rem;
+  height: 6.5rem;
+  margin-top: -4.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lever:disabled {
+  cursor: default;
+}
+
+.lever::after {
+  content: "";
+  position: absolute;
+  bottom: 0.2rem;
+  left: 0;
+  width: 1.6rem;
+  height: 1.5rem;
+  background-color: var(--lilac);
+  background-image: var(--gloss);
+  border: var(--line);
+  border-radius: 0 10px 10px 0;
+}
+
+.lever-rod {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.5rem;
+  z-index: 1;
+  width: 0.6rem;
+  height: 4.6rem;
+  background: #fff;
+  border: var(--line);
+  border-radius: 999px;
+  transform-origin: 50% 100%;
+}
+
+.lever-ball {
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-left: -0.9rem;
+  border: var(--line);
+  border-radius: 50%;
+  background-color: var(--cherry);
+  background-image: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 18%, rgba(255, 255, 255, 0) 45%);
+}
+
+.lever:hover:not(:disabled) .lever-rod {
+  transform: rotate(8deg);
+}
+
+.lever.is-pulled .lever-rod {
+  animation: pull 0.45s ease-in-out;
+}
+
+@keyframes pull {
+  0% { transform: scaleY(1); }
+  45% { transform: scaleY(-0.75); }
+  100% { transform: scaleY(1); }
+}
+
+.idea-result {
+  min-height: 9rem;
+  margin-top: 2rem;
+}
+
+.idea-hint {
   margin: 0;
+  font-size: 1.05rem;
 }
 
-.quiz-step {
-  animation: quiz-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.quiz-count {
+.idea-label {
   margin: 0;
   color: var(--cherry);
   font-weight: 600;
-  font-size: 0.95rem;
 }
 
-.quiz-step h4 {
-  margin: 0.15rem 0 1rem;
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.25;
-  outline: none;
+.idea-text {
+  margin: 0.2rem 0 1rem;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+  line-height: 1.2;
 }
 
-.quiz-options {
+.idea-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
 }
 
-.quiz-option {
-  padding: 0.75rem 1.15rem;
-  border: var(--line);
-  border-radius: 999px;
-  background-color: var(--bubble);
-  background-image: var(--gloss);
-  box-shadow: 3px 4px 0 var(--plum), var(--gloss-edge);
-  color: var(--plum);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.quiz-option:nth-child(2) {
-  background-color: var(--lilac);
-}
-
-.quiz-option:nth-child(3) {
-  background-color: var(--mint);
-}
-
-.quiz-option:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: 4px 6px 0 var(--plum), var(--gloss-edge);
-}
-
-.quiz-option:active {
-  transform: translate(3px, 4px);
-  box-shadow: 0 0 0 var(--plum), var(--gloss-edge);
-}
-
-.quiz-text-btn {
-  margin-top: 1rem;
+.text-btn {
   padding: 0.25rem 0;
   border: 0;
   background: none;
@@ -1245,57 +1578,126 @@ main {
   cursor: pointer;
 }
 
-.quiz-result {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.5rem;
-  align-items: start;
+.text-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
-/* Match the sticker colours used in the rate menus */
-.quiz-price-1 .price {
-  background-color: var(--mint);
-  transform: rotate(5deg);
+@media (max-width: 520px) {
+  .reel {
+    --item: 4.5rem;
+  }
+  .reel-item {
+    font-size: 0.85rem;
+  }
+  .machine-name {
+    font-size: 1.2rem;
+  }
 }
 
-.quiz-price-2 .price {
-  background-color: var(--bubble);
-}
+/* ---------- Footer flip photo ---------- */
 
-.quiz-actions {
+.footer-main {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.5rem 1.25rem;
+  gap: 2.5rem 4rem;
+  max-width: 62rem;
+  margin: 0 auto;
 }
 
-.quiz-actions .quiz-text-btn {
-  margin-top: 0;
+.footer-content {
+  flex: 0 1 34rem;
+  min-width: 0;
 }
 
-@keyframes quiz-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.flip {
+  flex: none;
+  width: 11.5rem;
+  height: 15rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--plum);
+  font: inherit;
+  perspective: 900px;
+  cursor: pointer;
+  transform: rotate(-4deg);
 }
 
-@media (max-width: 760px) {
-  .quiz {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding: 1.5rem 1.25rem;
-  }
+.flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 
-@media (max-width: 480px) {
-  .quiz-result {
-    grid-template-columns: 1fr;
-  }
+.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.55rem 0.4rem;
+  background: #fff;
+  border: var(--line);
+  box-shadow: 5px 6px 0 #2a0820;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-photo {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border: 2px solid var(--plum);
+}
+
+.flip-img {
+  object-fit: cover;
+  object-position: 54% 28%;
+}
+
+.flip-caption {
+  margin-top: 0.35rem;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.flip-back {
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background-color: var(--butter);
+  background-image: var(--gloss);
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.flip-heart {
+  width: 1.8rem;
+}
+
+.flip-note {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.flip-sign {
+  font-weight: 600;
+}
+
+.flip:focus-visible {
+  outline-color: var(--bubble);
 }
 
 /* ---------- Self-drawing heading underlines ---------- */
@@ -1568,10 +1970,11 @@ main {
     animation: none;
   }
   .price.is-wobbling,
-  .quiz-step {
+  .is-spinning .bulb,
+  .lever.is-pulled .lever-rod {
     animation: none;
   }
-  .quiz-option {
+  .flip-inner {
     transition: none;
   }
   .flash,
