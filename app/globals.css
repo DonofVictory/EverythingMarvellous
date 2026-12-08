@@ -1280,6 +1280,15 @@ main {
   width: min(15rem, 78vw);
 }
 
+/* Four reels won't fit in one row here: wrap them 2 + 2, not 3 + 1. */
+@media (min-width: 600px) and (max-width: 1150px) {
+  .polaroids:has(> .polaroid-reel:nth-child(4)) {
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 .polaroid-reel .polaroid-frame {
   aspect-ratio: 464 / 848;
   background: var(--plum);

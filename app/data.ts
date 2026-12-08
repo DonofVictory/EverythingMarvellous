@@ -137,6 +137,12 @@ export const coveredEvents: CoveredEvent[] = [
     poster: "/posters/wedding.jpg",
   },
   {
+    title: "Venue & décor",
+    length: "0:39",
+    video: "/softlife-2.0%20cover.mp4",
+    poster: "/posters/venue-decor.jpg",
+  },
+  {
     title: "Event coverage",
     length: "1:24",
     video: "/softlife-event-cover.mp4",
