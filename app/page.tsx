@@ -26,6 +26,7 @@ import {
 import { BouncyTitle, HeroPhone } from "./hero-phone";
 import { CraftCard, DrawnSquiggle, FlipPhoto, HeartBurst, PriceSticker } from "./playful";
 import { ReelMachine } from "./reel-machine";
+import { CameraRoll } from "./camera-roll";
 import { EventReel, WorkClip } from "./media";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -36,25 +37,25 @@ const crafts = [
     Doodle: PhoneCam,
     title: "Mobile videography",
     text: "Cinematic reels shot on a phone: quick to set up, easy on your guests and made for social.",
-    tint: "var(--lilac)",
+    tint: "var(--soft-alt)",
   },
   {
     Doodle: VlogCam,
     title: "Vlogs",
     text: "Story-led videos that let your audience in on the moment, not just the highlights.",
-    tint: "var(--butter)",
+    tint: "var(--highlight)",
   },
   {
     Doodle: Mic,
     title: "Voice-overs",
     text: "A warm, clear voice for ads, explainers, intros and narration.",
-    tint: "var(--bubble)",
+    tint: "var(--soft)",
   },
   {
     Doodle: IdeaBubble,
     title: "Content creation",
     text: "Ideas, scripts and edits shaped around your brand and your feed.",
-    tint: "var(--mint)",
+    tint: "var(--fresh)",
   },
 ];
 
@@ -99,7 +100,7 @@ export default function Home() {
               </Link>
               <Link
                 href={whatsappLink(`Hi ${brand.owner}! I'd like to book a shoot.`)}
-                className="btn btn-bubble"
+                className="btn btn-orchid"
                 {...booking}
               >
                 Chat on WhatsApp
@@ -195,11 +196,13 @@ export default function Home() {
           {coveredEvents.length > 0 ? (
             <>
               <p className="events-lede">Tap a photo to watch the video.</p>
-              <ul className="polaroids">
+              {/* Polaroids on wide screens, her phone's camera roll on small ones */}
+              <ul className="polaroids events-polaroids">
                 {coveredEvents.map((event) => (
                   <EventReel key={event.title} event={event} />
                 ))}
               </ul>
+              <CameraRoll events={coveredEvents} />
               <p className="events-empty-text">Want your event here next?</p>
               <Link
                 href={whatsappLink(`Hi ${brand.owner}! I'd like to book you for my event.`)}

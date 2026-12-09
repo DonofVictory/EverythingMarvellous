@@ -18,6 +18,7 @@ export function ReelMachine() {
   const [spinning, setSpinning] = useState(false);
   const [pulled, setPulled] = useState(false);
   const [result, setResult] = useState<number[] | null>(null);
+  const [take, setTake] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -34,6 +35,7 @@ export function ReelMachine() {
       setInstant(true);
       setPos(picks);
       setResult(picks);
+      setTake((t) => t + 1);
       return;
     }
 
@@ -53,6 +55,7 @@ export function ReelMachine() {
     later(() => {
       setSpinning(false);
       setResult(picks);
+      setTake((t) => t + 1);
     }, durations[2] + 80);
   }
 
@@ -111,10 +114,28 @@ export function ReelMachine() {
       </div>
 
       <div className="idea-result" aria-live="polite">
-        {idea ? (
+        {idea && result ? (
           <>
-            <p className="idea-label">Your reel idea</p>
-            <p className="idea-text">{idea}</p>
+            {/* Keyed on the take so the clapper snaps shut for each new one */}
+            <div className="slate" key={take}>
+              <div className="slate-clapper" aria-hidden="true">
+                <span className="slate-stripes" />
+              </div>
+              <div className="slate-body">
+                <p className="slate-title">
+                  <span>Your reel idea</span>
+                  <span className="slate-take" aria-hidden="true">Take {take}</span>
+                </p>
+                <dl className="slate-rows">
+                  {labels.map((label, i) => (
+                    <div className="slate-row" key={label}>
+                      <dt>{label}</dt>
+                      <dd>{reels[i][result[i]]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
             <div className="idea-actions">
               <Link
                 href={whatsappLink(`Hi ${brand.owner}! I'd love a reel like this: ${idea}.`)}

@@ -4,9 +4,34 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CoveredEvent } from "./data";
 
+/** A hand-drawn speaker: sound waves when on, a little cross when muted. */
+function SoundMark({ muted }: { muted: boolean }) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="sound-mark">
+      <path
+        d="M5 12.5 H10 L17 6.5 V25.5 L10 19.5 H5 Z"
+        fill="var(--highlight)"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {muted ? (
+        <path d="M21.5 12.5 L28 19 M28 12.5 L21.5 19" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      ) : (
+        <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+          <path d="M21 12 C23 14 23 18 21 20" />
+          <path d="M24.5 8.5 C28.5 12.5 28.5 19.5 24.5 23.5" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 /**
- * A short silent clip that loops while it is on screen and pauses when it
- * scrolls away. With reduced motion it waits for the visitor to press play.
+ * A short clip that loops while it is on screen and pauses when it scrolls
+ * away. Browsers only autoplay muted video, so it starts silent with a
+ * button to turn the sound on. With reduced motion it waits for the visitor
+ * to press play and uses the native controls instead.
  */
 export function WorkClip({
   video,
@@ -22,6 +47,15 @@ export function WorkClip({
   const ref = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLElement>(null);
   const [reduced, setReduced] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  function toggleSound() {
+    const el = ref.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
+    if (!el.muted) el.play().catch(() => {});
+  }
 
   useEffect(() => {
     const el = ref.current;
@@ -65,6 +99,18 @@ export function WorkClip({
           controls={reduced}
           disablePictureInPicture
         />
+        {!reduced && (
+          <button
+            type="button"
+            className="sound-toggle"
+            onClick={toggleSound}
+            aria-pressed={!muted}
+            aria-label="Sound"
+          >
+            <SoundMark muted={muted} />
+            <span aria-hidden="true">{muted ? "Tap for sound" : "Mute"}</span>
+          </button>
+        )}
       </div>
       <figcaption>{caption}</figcaption>
     </figure>
@@ -73,6 +119,11 @@ export function WorkClip({
 
 // Only one event video plays at a time.
 let playing: HTMLVideoElement | null = null;
+
+export function claimPlayback(el: HTMLVideoElement | null) {
+  if (playing && playing !== el) playing.pause();
+  playing = el;
+}
 
 /**
  * An event polaroid that shows a still until tapped, then loads and plays the
@@ -87,11 +138,6 @@ export function EventReel({ event }: { event: CoveredEvent }) {
     ref.current?.play().catch(() => {});
   }, [started]);
 
-  function onPlay() {
-    const el = ref.current;
-    if (playing && playing !== el) playing.pause();
-    playing = el;
-  }
 
   return (
     <li className="polaroid polaroid-reel">
@@ -104,7 +150,7 @@ export function EventReel({ event }: { event: CoveredEvent }) {
             controls
             playsInline
             preload="auto"
-            onPlay={onPlay}
+            onPlay={() => claimPlayback(ref.current)}
             className="polaroid-video"
           />
         ) : (
@@ -123,8 +169,8 @@ export function EventReel({ event }: { event: CoveredEvent }) {
             />
             <span className="reel-play" aria-hidden="true">
               <svg viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="21" fill="var(--cherry)" stroke="var(--plum)" strokeWidth="3" />
-                <path d="M19.5 15.5 L33 24 L19.5 32.5 Z" fill="#fff" stroke="var(--plum)" strokeWidth="2.5" strokeLinejoin="round" />
+                <circle cx="24" cy="24" r="21" fill="var(--accent)" stroke="var(--ink)" strokeWidth="3" />
+                <path d="M19.5 15.5 L33 24 L19.5 32.5 Z" fill="#fff" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" />
                 <path d="M11 17 C12.5 13.5 15.5 10.8 19 9.8" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
               </svg>
             </span>

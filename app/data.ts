@@ -79,22 +79,38 @@ export const rateGroups: RateGroup[] = [
         tier: "Starter",
         name: "Brand Essentials",
         price: "₦150k",
-        includes: ["10 content videos"],
+        includes: [
+          "Creative content planning",
+          "Product/service videography",
+          "5 edited promotional videos",
+          "4 B-roll clips",
+          "1 Behind-the-scenes footage",
+        ],
       },
       {
         tier: "Growth",
         name: "Brand Boost",
         price: "₦250k",
         popular: true,
-        includes: ["20 content videos"],
+        includes: [
+          "Creative direction and planning",
+          "Extensive product footage",
+          "10 edited promotional videos",
+          "6 B-roll clips",
+          "1 Behind-the-scenes video",
+          "1 promotional teaser",
+        ],
       },
       {
         tier: "Scale",
         name: "Content Machine",
         price: "₦400k",
         includes: [
-          "30 content videos",
-          "Great for 2 months' worth of content",
+          "Full brand/product coverage",
+          "15 edited promotional videos",
+          "Extensive B-roll collection (10 clips)",
+          "2 behind-the-scenes videos",
+          "1 promotional teaser",
         ],
       },
     ],
@@ -116,6 +132,7 @@ export const footerNote = {
 };
 
 export const notes = [
+  "At least 70% booking fee upfront",
   "All packages cover a single shoot day. Additional shoot days are charged separately.",
   "Logistics to Island locations and other far distances attract an additional logistics fee.",
   "Travel outside Lagos is not included and will be quoted separately.",
@@ -139,14 +156,14 @@ export const coveredEvents: CoveredEvent[] = [
   {
     title: "Venue & décor",
     length: "0:39",
-    video: "/softlife-2.0%20cover.mp4",
+    video: "/new%20decor%20video.mp4",
     poster: "/posters/venue-decor.jpg",
   },
   {
-    title: "Event coverage",
-    length: "1:24",
-    video: "/softlife-event-cover.mp4",
-    poster: "/posters/event-coverage.jpg",
+    title: "Conference coverage",
+    length: "1:01",
+    video: "/setpom-event-coverage.mp4",
+    poster: "/posters/setpom.jpg",
   },
   {
     title: "Guest reactions",
@@ -154,9 +171,15 @@ export const coveredEvents: CoveredEvent[] = [
     video: "/softlife-event.mp4",
     poster: "/posters/guest-reactions.jpg",
   },
+  {
+    title: "Event coverage",
+    length: "1:24",
+    video: "/softlife-event-cover.mp4",
+    poster: "/posters/event-coverage.jpg",
+  },
 ];
 
 export const clips = {
   reveal: { video: "/Em-Mp4-Reveal.mp4", poster: "/posters/reveal.jpg" },
-  workshot: { video: "/EM-Mp4-workshot.mp4", poster: "/posters/workshot.jpg" },
+  workshot: { video: "/new-work-shot.mp4", poster: "/posters/work-shot.jpg" },
 };
