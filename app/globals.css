@@ -1063,6 +1063,22 @@ main {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* A group of four: one row where there's room, otherwise two by two */
+.rc-cards:has(> :last-child:nth-child(4)) {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 1100px) {
+  .rc-cards:has(> :last-child:nth-child(4)) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+  }
+
+  .rc-cards:has(> :last-child:nth-child(4)) .rc-face {
+    padding-inline: 1.1rem;
+  }
+}
+
 .rc-card {
   display: grid;
   min-height: 25rem;

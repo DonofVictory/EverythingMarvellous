@@ -94,6 +94,19 @@ export const rateGroups: RateGroup[] = [
     blurb: "Scroll-stopping videos to keep your page busy.",
     packages: [
       {
+        tier: "Events",
+        name: "Brand events and launches",
+        price: "₦100k",
+        bookLabel: "Book for a brand event or launch",
+        includes: [
+          "Product and venue details",
+          "Brand activations",
+          "Guest experiences",
+          "BTS and promotional content",
+          "Vlog (social media recap video)",
+        ],
+      },
+      {
         tier: "Starter",
         name: "Brand Essentials",
         price: "₦150k",
@@ -184,7 +197,6 @@ export const footerNote = {
 export const notes = [
   "At least 70% booking fee upfront",
   "All packages cover a single shoot day. Additional shoot days are charged separately.",
-  "Logistics to Island locations and other far distances attract an additional logistics fee.",
   "Travel outside Lagos is not included and will be quoted separately.",
 ];
 
