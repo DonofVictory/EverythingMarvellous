@@ -20,9 +20,13 @@ export function whatsappLink(message?: string) {
 }
 
 export type RatePackage = {
-  tier: string;
+  tier?: string;
   name: string;
   price: string;
+  /** Top of the range, when the price isn't fixed. */
+  priceTo?: string;
+  /** Booking link text, when "Book {name}" would be too long. */
+  bookLabel?: string;
   popular?: boolean;
   includes: string[];
 };
@@ -30,6 +34,8 @@ export type RatePackage = {
 export type RateGroup = {
   id: string;
   title: string;
+  /** Shorter tab name for phones. */
+  shortTitle?: string;
   blurb: string;
   packages: RatePackage[];
 };
@@ -38,6 +44,7 @@ export const rateGroups: RateGroup[] = [
   {
     id: "wedding",
     title: "Wedding content",
+    shortTitle: "Wedding",
     blurb: "Your day, captured for the feed and for the memories.",
     packages: [
       {
@@ -45,8 +52,10 @@ export const rateGroups: RateGroup[] = [
         name: "Essential Coverage",
         price: "₦150k",
         includes: [
-          "6 content videos of your choice",
-          "Transition videos, outfit details, décor shots & more",
+          "Bride and groom details",
+          "Candid moments and guest interactions",
+          "1 edited wedding highlight video (30–60 seconds)",
+          "3 transition and content videos",
         ],
       },
       {
@@ -55,8 +64,12 @@ export const rateGroups: RateGroup[] = [
         price: "₦300k",
         popular: true,
         includes: [
-          "Full wedding highlight video (1–2 mins)",
-          "6 content videos of your choice",
+          "Bridal preparation",
+          "Bride and groom details",
+          "Couple moments and guest interactions",
+          "Wedding B-roll collection",
+          "2 edited highlight videos",
+          "5 transition and content videos",
         ],
       },
       {
@@ -64,8 +77,12 @@ export const rateGroups: RateGroup[] = [
         name: "Full Premium Experience",
         price: "₦400k",
         includes: [
-          "Full wedding highlight video",
-          "8–12 content videos of your choice",
+          "Bridal and groom preparation",
+          "Couple details, portraits and romantic moments",
+          "Guest interactions",
+          "Wedding B-roll collection",
+          "3 professionally edited highlight videos",
+          "10 transition and content videos",
         ],
       },
     ],
@@ -73,6 +90,7 @@ export const rateGroups: RateGroup[] = [
   {
     id: "brand",
     title: "Brand shoot",
+    shortTitle: "Brand",
     blurb: "Scroll-stopping videos to keep your page busy.",
     packages: [
       {
@@ -111,6 +129,38 @@ export const rateGroups: RateGroup[] = [
           "Extensive B-roll collection (10 clips)",
           "2 behind-the-scenes videos",
           "1 promotional teaser",
+        ],
+      },
+    ],
+  },
+  {
+    id: "others",
+    title: "Others",
+    blurb: "For every other occasion worth filming.",
+    packages: [
+      {
+        name: "Conferences and seminars",
+        price: "₦100k",
+        priceTo: "₦150k",
+        bookLabel: "Book for a conference or seminar",
+        includes: [
+          "All speaker highlights",
+          "Audience reactions",
+          "Networking moments",
+          "Venue and event details",
+          "Conference recap",
+        ],
+      },
+      {
+        name: "Birthdays, hangouts, proposals and private celebrations",
+        price: "₦80k",
+        priceTo: "₦130k",
+        bookLabel: "Book for a celebration",
+        includes: [
+          "Décor and details",
+          "Birthday celebrant/core moment highlights",
+          "Guest interactions",
+          "Celebration recap",
         ],
       },
     ],

@@ -38,7 +38,15 @@ export function CraftCard({
 const sparkAngles = [-90, -30, 30, 90, 150, 210];
 
 /** A price sticker that wobbles and throws off sparkles when hovered or tapped. */
-export function PriceSticker({ price, tier }: { price: string; tier: string }) {
+export function PriceSticker({
+  price,
+  priceTo,
+  tier,
+}: {
+  price: string;
+  priceTo?: string;
+  tier?: string;
+}) {
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -57,7 +65,8 @@ export function PriceSticker({ price, tier }: { price: string; tier: string }) {
       onClick={play}
     >
       <span className="price-amount">{price}</span>
-      <span className="price-tier">{tier}</span>
+      {priceTo && <span className="price-to">to {priceTo}</span>}
+      {tier && <span className="price-tier">{tier}</span>}
       {playing &&
         sparkAngles.map((deg) => {
           const rad = (deg * Math.PI) / 180;

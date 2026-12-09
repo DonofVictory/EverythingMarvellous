@@ -5,9 +5,7 @@ import {
   coveredEvents,
   footerNote,
   notes,
-  rateGroups,
   whatsappLink,
-  type RateGroup,
 } from "./data";
 import {
   Bow,
@@ -24,7 +22,8 @@ import {
   VlogCam,
 } from "./doodles";
 import { BouncyTitle, HeroPhone } from "./hero-phone";
-import { CraftCard, DrawnSquiggle, FlipPhoto, HeartBurst, PriceSticker } from "./playful";
+import { CraftCard, DrawnSquiggle, FlipPhoto, HeartBurst } from "./playful";
+import { RateCard } from "./rates";
 import { ReelMachine } from "./reel-machine";
 import { CameraRoll } from "./camera-roll";
 import { EventReel, WorkClip } from "./media";
@@ -169,11 +168,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="menus">
-            {rateGroups.map((group) => (
-              <RateMenu key={group.id} group={group} />
-            ))}
-          </div>
+          <RateCard />
 
           <aside className="note" aria-labelledby="note-title">
             <h3 id="note-title">Good to know</h3>
@@ -300,49 +295,5 @@ export default function Home() {
       </footer>
       <HeartBurst />
     </>
-  );
-}
-
-function RateMenu({ group }: { group: RateGroup }) {
-  return (
-    <article className={`menu menu-${group.id}`} aria-labelledby={`menu-${group.id}`}>
-      <header className="menu-head">
-        <h3 id={`menu-${group.id}`}>{group.title}</h3>
-        <p>{group.blurb}</p>
-      </header>
-      <ul className="packages">
-        {group.packages.map((pkg, i) => (
-          <li
-            key={pkg.name}
-            className={pkg.popular ? "package package-popular" : "package"}
-            style={{ "--i": i } as React.CSSProperties}
-          >
-            {pkg.popular && (
-              <span className="popular">
-                <Sparkle className="popular-sparkle" /> Popular
-              </span>
-            )}
-            <PriceSticker price={pkg.price} tier={pkg.tier} />
-            <div className="package-body">
-              <h4>{pkg.name}</h4>
-              <ul className="includes">
-                {pkg.includes.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <Link
-                href={whatsappLink(
-                  `Hi ${brand.owner}! I'd like to book the ${pkg.name} package (${group.title}, ${pkg.price}).`,
-                )}
-                className="package-book"
-                {...booking}
-              >
-                Book {pkg.name}
-              </Link>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </article>
   );
 }
